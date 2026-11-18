@@ -724,6 +724,28 @@
             "descriptionLink": "https://services.istex.fr/extraction-de-termes-dun-corpus/"
         },
         {
+            "id": "txt-text-anonymize-fr",
+            "featured": false,
+            "input": "article",
+            "inputFormat": "txt",
+            "enricher": "https://data-workflow.services.istex.fr/v1/text-anonymize-fr",
+            "retrieve": "/v1/retrieve-txt",
+            "retrieveExtension": "txt",
+            "summary": "**textAnonymize FR** - Anonymisation d'un texte *en français*",
+            "description": "Anonymise les entités nommées, adresses, numéros de téléphone, et autres données personnelles d'un texte en français."
+        },
+        {
+            "id": "txt-text-anonymize-en",
+            "featured": false,
+            "input": "article",
+            "inputFormat": "txt",
+            "enricher": "https://data-workflow.services.istex.fr/v1/text-anonymize-en",
+            "retrieve": "/v1/retrieve-txt",
+            "retrieveExtension": "txt",
+            "summary": "**textAnonymize EN** - Anonymisation d'un texte *en anglais*",
+            "description": "Anonymise les entités nommées, adresses, numéros de téléphone, et autres données personnelles d'un texte en anglais."
+        },
+        {
             "id": "csv-text-clustering-en",
             "featured": false,
             "input": "corpus",
