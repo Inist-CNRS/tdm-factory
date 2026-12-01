@@ -27,6 +27,7 @@
     "axios": "^1.7.4",
     "better-sqlite3": "^13.2.0",
     "config": "^3.3.12",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "express": "^4.19.2",
     "express-basic-auth": "^1.2.1",
