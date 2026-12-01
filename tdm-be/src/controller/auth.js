@@ -6,16 +6,8 @@ import axios from 'axios';
 
 const router = express.Router();
 
-import cookieParser from 'cookie-parser';
-app.set('trust proxy', true);
-app.use(cookieParser());
-app.use((req, res, next) => {
-    res.set('Connection', 'close');
-    next();
-});
-
 const AUTH_URL = 'https://api.istex.fr/authFede';
-const PUBLIC_HOST = 'https://tdm-factory.istex.fr';
+const PUBLIC_HOST = false; // automatic mode, can be set to 'https://tdm-factory.istex.fr';
 
 // --- Route de login : redirige vers authFede sans passer par forwardAuth ---
 router.get('/login', (req, res) => {
