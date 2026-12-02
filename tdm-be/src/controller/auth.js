@@ -7,12 +7,11 @@ import axios from 'axios';
 const router = express.Router();
 
 const AUTH_URL = 'https://api.istex.fr/authFede';
-const PUBLIC_HOST = false; // automatic mode, can be set to 'https://tdm-factory.istex.fr';
 
 // --- Route de login : redirige vers authFede sans passer par forwardAuth ---
 router.get('/login', (req, res) => {
-    const host = PUBLIC_HOST || req.headers['x-forwarded-host'] || req.hostname;
-    const callbackUrl = `${host}/auth/callback`;
+    const host = req.headers['x-forwarded-host']?.split(',')[0].trim() || req.get('host');
+    const callbackUrl = `${req.protocol}://${host}/auth/callback`;
     const redirect = `${AUTH_URL}/?target=${encodeURIComponent(callbackUrl)}`;
     logger.error(`/auth/login vers ${redirect}`);
     res.redirect(HTTP_FOUND, redirect);
@@ -20,7 +19,7 @@ router.get('/login', (req, res) => {
 
 // --- Route de callback : reçoit le cookie en paramètre, le pose et redirige vers / ---
 router.get('/callback', (req, res) => {
-    const host = PUBLIC_HOST || req.headers['x-forwarded-host'] || req.hostname;
+    const host = req.headers['x-forwarded-host']?.split(',')[0].trim() || req.get('host');
     const cookieRaw = req.query.cookie;
     const [cookieName, cookieValue] = String(cookieRaw).split('=');
 
@@ -34,7 +33,7 @@ router.get('/callback', (req, res) => {
         secure,
         sameSite: 'Lax',
     });
-    const redirect = `${host}/`;
+    const redirect = `${req.protocol}://${host}/`;
     logger.error(`/auth/callback vers ${redirect}`);
     res.redirect(HTTP_FOUND, redirect);
 });
@@ -70,8 +69,8 @@ router.get('/check', async (req, res) => {
             res.sendStatus(HTTP_OK);
         } else {
             // Pas de session Shibboleth → on indique où s'authentifier
-            const host = PUBLIC_HOST || req.headers['x-forwarded-host'] || req.hostname;
-            const callbackUrl = `${host}/auth/callback`;
+            const host = req.headers['x-forwarded-host']?.split(',')[0].trim() || req.get('host');
+            const callbackUrl = `${req.protocol}://${host}/auth/callback`;
             const redirect = `${AUTH_URL}/?target=${encodeURIComponent(callbackUrl)}`;
             logger.error(`/auth/login vers ${redirect}`);
             res.redirect(HTTP_FOUND, redirect);
