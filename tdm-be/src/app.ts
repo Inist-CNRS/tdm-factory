@@ -4,6 +4,7 @@ import configStaticRoute from '~/controller/config-static';
 import dataWrapperRoute from '~/controller/data-wrapper';
 import traitmentRoute from '~/controller/traitment';
 import webhookRoute from '~/controller/webhook';
+import authRoute from '~/controller/auth';
 import environment from '~/lib/config';
 import initCron from '~/lib/cron';
 import { initFilesSystem } from '~/lib/files';
@@ -60,6 +61,7 @@ app.use(express.json());
 app.use('/api/data-wrappers', dataWrapperRoute);
 app.use('/api/traitment', traitmentRoute);
 app.use('/webhook', webhookRoute);
+app.use('/auth', authRoute);
 app.use('/config-static', configStaticRoute);
 
 //to secure

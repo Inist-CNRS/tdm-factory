@@ -1,5 +1,10 @@
 {
     "password": "{very secure password}",
+    "auth": {
+        "target": "https://api.istex.fr/authFede",
+        "source": "https://{external host / reverse proxy host}",
+        "secureCookie": true
+    },
     "trustProxy": 1,
     "hosts": {
         "internal": {
