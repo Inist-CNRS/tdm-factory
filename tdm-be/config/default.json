@@ -1,6 +1,14 @@
 {
     "port": 3000,
     "password": "",
+    "auth": {
+        "target": "https://api.istex.fr/authFede",
+        "source": "http://localhost:3000",
+        "secureCookie": false,
+        "allowedCookieNames": [
+            "_shibsession_"
+        ]
+    },
     "trustProxy": 1,
     "cron": {
         "schedule": "0 0 * * *",

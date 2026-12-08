@@ -16,7 +16,6 @@ import express from 'express';
 import basicAuth from 'express-basic-auth';
 import rateLimit from 'express-rate-limit';
 import swaggerUi from 'swagger-ui-express';
-import cookieParser from 'cookie-parser';
 
 import fs from 'node:fs/promises';
 import path from 'path';
@@ -27,7 +26,6 @@ const app = express();
 // The number of trusted hops is configurable (trustProxy key in the config files), so req.ip
 // returns the real client IP instead of the proxy IP.
 app.set('trust proxy', environment.trustProxy ?? 1);
-app.use(cookieParser());
 
 const limiter = rateLimit({
     windowMs: 10 * 60 * 1000, // 10 minute
