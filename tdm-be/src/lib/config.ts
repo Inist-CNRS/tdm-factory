@@ -18,9 +18,23 @@ type SMTP = {
     };
 };
 
+type Auth = {
+    // URL of the authentication service (authFede).
+    target: string;
+    // Public origin of this application, used to build the login callback URL.
+    // It must not be derived from request headers (host header poisoning).
+    source: string;
+    // Whether the session cookie must only be sent over HTTPS.
+    secureCookie: boolean;
+    // Accepted cookie name prefixes for the /auth/callback query parameter.
+    // Restricts which cookies authFede is allowed to set (session fixation).
+    allowedCookieNames: string[];
+};
+
 type Config = {
     port: number;
     password: string;
+    auth: Auth;
     // Number of reverse proxies in front of the app (see Express "trust proxy" setting).
     // Also accepts Express values: "loopback", a comma-separated IP list, or true.
     trustProxy?: number | string | boolean;

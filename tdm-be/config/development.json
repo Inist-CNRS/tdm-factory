@@ -1,5 +1,9 @@
 {
     "trustProxy": 1,
+    "auth": {
+        "source": "{ngrok host}",
+        "secureCookie": true
+    },
     "hosts": {
         "internal": {
             "comment": "it's been changed now we use https",
