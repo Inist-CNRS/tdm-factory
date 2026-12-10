@@ -194,7 +194,7 @@ const PrivacyPolicy = () => {
             {NODE_ENV === 'production' ? (
                 <Box
                     component="img"
-                    src="https://piwik2.inist.fr/matomo.php?idsite=95&rec=1"
+                    src="https://matomo.inist.fr/matomo.php?idsite=95&rec=1"
                     sx={{ border: 0, display: 'none' }}
                     alt=""
                 />
