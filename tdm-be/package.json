@@ -2,7 +2,10 @@
   "name": "tdm-be",
   "private": true,
   "engines": {
-    "node": "20.19.5"
+    "node": ">=26.0.0"
+  },
+  "allowScripts": {
+    "better-sqlite3": false
   },
   "contributors": [
     {
@@ -22,7 +25,7 @@
   "license": "CeCILL",
   "dependencies": {
     "axios": "^1.7.4",
-    "better-sqlite3": "^11.1.2",
+    "better-sqlite3": "^13.2.0",
     "config": "^3.3.12",
     "cors": "^2.8.5",
     "express": "^4.19.2",
