@@ -2,7 +2,7 @@
   "name": "tdm-fe",
   "private": true,
   "engines": {
-    "node": "20.19.5"
+    "node": ">=26.0.0"
   },
   "contributors": [
     {
