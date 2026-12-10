@@ -16,7 +16,7 @@ export default function Matomo() {
             window._paq = window._paq || [];
             window._paq.push(['trackPageView']);
             window._paq.push(['enableLinkTracking']);
-            window._paq.push(['setTrackerUrl', '//piwik2.inist.fr/matomo.php']);
+            window._paq.push(['setTrackerUrl', '//matomo.inist.fr/matomo.php']);
             window._paq.push(['setSiteId', '95']);
 
             if (!document.getElementById('matomo-script')) {
@@ -24,7 +24,7 @@ export default function Matomo() {
                 g.type = 'text/javascript';
                 g.async = true;
                 g.defer = true;
-                g.src = '//piwik2.inist.fr/matomo.js';
+                g.src = '//matomo.inist.fr/matomo.js';
                 g.id = 'matomo-script';
                 const s = document.getElementsByTagName('script')[0];
                 s.parentNode?.insertBefore(g, s);
@@ -32,10 +32,10 @@ export default function Matomo() {
             window._matomoInitialized = true;
         }
     }, []);
-    
+
     return (
         <img
-            src="https://piwik2.inist.fr/matomo.php?idsite=95&rec=1"
+            src="https://matomo.inist.fr/matomo.php?idsite=95&rec=1"
             style={{ border: 0, width: 0, height: 0, position: 'absolute' }}
             alt=""
         />
