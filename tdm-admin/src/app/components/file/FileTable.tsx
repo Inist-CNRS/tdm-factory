@@ -19,6 +19,11 @@ const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
     timeStyle: 'medium',
 });
 
+const formatDate = (value: string | number | Date | null | undefined): string => {
+    const date = new Date(value ?? NaN);
+    return Number.isNaN(date.getTime()) ? '—' : dateFormatter.format(date);
+};
+
 const FileTable = ({ currentTable, tableIndex, rows }: FileTableProps) => {
     return (
         <div
@@ -49,7 +54,7 @@ const FileTable = ({ currentTable, tableIndex, rows }: FileTableProps) => {
                                         })}
                                     </TableCell>
                                     <TableCell align="right">
-                                        {dateFormatter.format(new Date(row.stats.ctime))}
+                                        {formatDate(row.stats.ctime)}
                                     </TableCell>
                                 </TableRow>
                             ))}

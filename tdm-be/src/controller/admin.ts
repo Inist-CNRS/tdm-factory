@@ -5,9 +5,24 @@ import { findAllProcessing } from '~/model/ProcessingModel';
 
 import express from 'express';
 
+import type { Stats } from 'node:fs';
 import fs from 'node:fs/promises';
 
 const router = express.Router();
+
+// `fs.Stats` exposes `atime`, `mtime`, `ctime` and `birthtime` as non-enumerable
+// getters, so `JSON.stringify` drops them. Serialize them explicitly to keep
+// the date fields in the API response.
+const serializeFile = ({ file, stats }: { file: string; stats: Stats }) => ({
+    file,
+    stats: {
+        ...stats,
+        atime: stats.atime.toISOString(),
+        mtime: stats.mtime.toISOString(),
+        ctime: stats.ctime.toISOString(),
+        birthtime: stats.birthtime.toISOString(),
+    },
+});
 
 router.get('/dashboard', (req, res) => {
     createDashboard().then((value) => {
@@ -53,11 +68,11 @@ router.get('/logs/:name/:level', (req, res) => {
 
 router.get('/files', (req, res) => {
     Promise.all([readDir(filesLocation.upload), readDir(filesLocation.tmp), readDir(filesLocation.download)]).then(
-        (value) => {
+        ([upload, tmp, download]) => {
             res.json({
-                upload: value[0],
-                tmp: value[1],
-                download: value[2],
+                upload: upload.map(serializeFile),
+                tmp: tmp.map(serializeFile),
+                download: download.map(serializeFile),
             });
         },
     );
